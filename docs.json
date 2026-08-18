@@ -1,0 +1,88 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Acme Widgets",
+  "colors": {
+    "primary": "#0D9373",
+    "light": "#55D799",
+    "dark": "#0A6B54"
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "docs/getting-started"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "docs/guides/authentication",
+              "docs/guides/pagination",
+              "docs/guides/webhooks"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "docs/changelog"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "v2 (current)",
+            "pages": [
+              "docs/reference/v2/overview",
+              "docs/reference/v2/widgets",
+              "docs/reference/v2/orders",
+              "docs/reference/v2/customers"
+            ]
+          },
+          {
+            "group": "v1 (maintenance)",
+            "pages": [
+              "docs/reference/v1/overview",
+              "docs/reference/v1/widgets",
+              "docs/reference/v1/orders"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/acme-widgets/docs"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Get API Key",
+      "href": "https://dashboard.acmewidgets.test"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/acme-widgets"
+    }
+  },
+  "api": {
+    "openapi": [
+      "api-specs/v1/openapi.yaml",
+      "api-specs/v2/openapi.yaml"
+    ],
+    "playground": {
+      "display": "interactive"
+    }
+  }
+}
