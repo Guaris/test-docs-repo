@@ -1,0 +1,435 @@
+openapi: 3.0.3
+info:
+  title: Acme Widgets API
+  description: >
+    Fake API for managing widgets, orders, and customers. This is a
+    fictional product used for testing documentation tooling only.
+  version: 2.0.0
+  contact:
+    name: Acme Widgets Developer Relations
+    email: devrel@acmewidgets.test
+servers:
+  - url: https://api.acmewidgets.test/v2
+    description: Production
+  - url: https://sandbox.api.acmewidgets.test/v2
+    description: Sandbox
+security:
+  - bearerAuth: []
+tags:
+  - name: widgets
+    description: Manage widget inventory
+  - name: orders
+    description: Manage widget orders
+  - name: customers
+    description: Manage customers (new in v2)
+paths:
+  /widgets:
+    get:
+      operationId: listWidgets
+      summary: List widgets
+      tags: [widgets]
+      parameters:
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/PerPage"
+      responses:
+        "200":
+          description: A paginated list of widgets
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WidgetList"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+    post:
+      operationId: createWidget
+      summary: Create a widget
+      tags: [widgets]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WidgetInput"
+      responses:
+        "201":
+          description: Widget created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Widget"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /widgets/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Widget identifier
+    get:
+      operationId: getWidget
+      summary: Get a widget
+      tags: [widgets]
+      responses:
+        "200":
+          description: A widget
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Widget"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    patch:
+      operationId: updateWidget
+      summary: Update a widget
+      tags: [widgets]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WidgetInput"
+      responses:
+        "200":
+          description: Widget updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Widget"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      operationId: deleteWidget
+      summary: Delete a widget
+      tags: [widgets]
+      responses:
+        "204":
+          description: Widget deleted
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /orders:
+    get:
+      operationId: listOrders
+      summary: List orders
+      tags: [orders]
+      parameters:
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/PerPage"
+      responses:
+        "200":
+          description: A paginated list of orders
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrderList"
+    post:
+      operationId: createOrder
+      summary: Create an order
+      tags: [orders]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderInput"
+      responses:
+        "201":
+          description: Order created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+  /orders/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Order identifier
+    get:
+      operationId: getOrder
+      summary: Get an order
+      tags: [orders]
+      responses:
+        "200":
+          description: An order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /customers:
+    get:
+      operationId: listCustomers
+      summary: List customers
+      tags: [customers]
+      parameters:
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/PerPage"
+      responses:
+        "200":
+          description: A paginated list of customers
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CustomerList"
+    post:
+      operationId: createCustomer
+      summary: Create a customer
+      tags: [customers]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CustomerInput"
+      responses:
+        "201":
+          description: Customer created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Customer"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+  /customers/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Customer identifier
+    get:
+      operationId: getCustomer
+      summary: Get a customer
+      tags: [customers]
+      responses:
+        "200":
+          description: A customer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Customer"
+        "404":
+          $ref: "#/components/responses/NotFound"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: token
+  parameters:
+    Page:
+      name: page
+      in: query
+      description: Page number to retrieve (1-indexed)
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    PerPage:
+      name: per_page
+      in: query
+      description: Number of results per page
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+  responses:
+    Unauthorized:
+      description: Missing or invalid API token
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    BadRequest:
+      description: Invalid request payload
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+  schemas:
+    Pagination:
+      type: object
+      properties:
+        page:
+          type: integer
+          example: 1
+        per_page:
+          type: integer
+          example: 20
+        total_count:
+          type: integer
+          example: 42
+    Widget:
+      type: object
+      properties:
+        id:
+          type: string
+          example: wdg_1a2b3c
+        name:
+          type: string
+          example: Standard Widget
+        sku:
+          type: string
+          example: SW-1000
+        price_cents:
+          type: integer
+          example: 1999
+        in_stock:
+          type: boolean
+          example: true
+        status:
+          type: string
+          description: New in v2. Replaces the boolean in_stock as the primary availability signal.
+          enum: [available, backordered, discontinued]
+          example: available
+        legacy_color_code:
+          type: string
+          deprecated: true
+          description: >
+            Deprecated in v2. Use the `color` object instead. Will be
+            removed in a future major version.
+          example: "RED"
+        color:
+          type: object
+          description: New in v2.
+          properties:
+            name:
+              type: string
+              example: Crimson
+            hex:
+              type: string
+              example: "#DC143C"
+        created_at:
+          type: string
+          format: date-time
+    WidgetList:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Widget"
+        pagination:
+          $ref: "#/components/schemas/Pagination"
+    WidgetInput:
+      type: object
+      required:
+        - name
+        - sku
+        - price_cents
+      properties:
+        name:
+          type: string
+        sku:
+          type: string
+        price_cents:
+          type: integer
+        status:
+          type: string
+          enum: [available, backordered, discontinued]
+    Order:
+      type: object
+      properties:
+        id:
+          type: string
+          example: ord_9z8y7x
+        widget_id:
+          type: string
+          example: wdg_1a2b3c
+        customer_id:
+          type: string
+          description: New in v2.
+          example: cus_4d5e6f
+        quantity:
+          type: integer
+          example: 3
+        status:
+          type: string
+          enum: [pending, shipped, delivered, cancelled]
+          example: pending
+        created_at:
+          type: string
+          format: date-time
+    OrderList:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Order"
+        pagination:
+          $ref: "#/components/schemas/Pagination"
+    OrderInput:
+      type: object
+      required:
+        - widget_id
+        - quantity
+      properties:
+        widget_id:
+          type: string
+        customer_id:
+          type: string
+        quantity:
+          type: integer
+          minimum: 1
+    Customer:
+      type: object
+      description: New resource in v2.
+      properties:
+        id:
+          type: string
+          example: cus_4d5e6f
+        name:
+          type: string
+          example: Jordan Rivera
+        email:
+          type: string
+          format: email
+          example: jordan.rivera@example.test
+        created_at:
+          type: string
+          format: date-time
+    CustomerList:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Customer"
+        pagination:
+          $ref: "#/components/schemas/Pagination"
+    CustomerInput:
+      type: object
+      required:
+        - name
+        - email
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+          example: not_found
+        message:
+          type: string
+          example: The requested resource could not be found.
